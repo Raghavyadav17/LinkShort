@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkShort - URL Shortener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>LinkShort</h1>
+            </div>
+            <div class="status">
+                <span class="dot"></span>
+                <span>Online</span>
+            </div>
+        </header>
+
+        <!-- Terminal Output -->
+        <div class="terminal" id="terminal">
+            <div class="terminal-header">
+                <span>System Logs</span>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+                <div class="log-line">
+                    <span class="time">[10:30:15]</span>
+                    <span class="type success">SUCCESS</span>
+                    <span class="message">LinkShort v2.0 initialized</span>
+                </div>
+                <div class="log-line">
+                    <span class="time">[10:30:16]</span>
+                    <span class="type info">INFO</span>
+                    <span class="message">Ready for operations</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="shorten">Shorten</button>
+            <button class="nav-btn" data-tab="manage">Manage</button>
+            <button class="nav-btn" data-tab="analytics">Analytics</button>
+        </nav>
+
+        <!-- Shorten Section -->
+        <section class="section active" id="shorten">
+            <div class="card">
+                <h2>Create Short Link</h2>
+                <form id="shortenForm">
+                    <div class="input-group">
+                        <label>Original URL</label>
+                        <input type="url" id="originalUrl" placeholder="https://example.com/very-long-url" required>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Custom Alias (Optional)</label>
+                            <input type="text" id="customAlias" placeholder="my-link">
+                        </div>
+                        <div class="input-group">
+                            <label>Expires (Optional)</label>
+                            <input type="date" id="expiresAt">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn primary" id="submitBtn">
+                        <span>Shorten URL</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Manage Section -->
+        <section class="section" id="manage">
+            <div class="card">
+                <h2>Your Links</h2>
+                <div id="urlList">
+                    <!-- URLs will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="section" id="analytics">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalClicks">0</div>
+                    <div class="stat-label">Total Clicks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="uniqueClicks">0</div>
+                    <div class="stat-label">Unique Visitors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUrls">0</div>
+                    <div class="stat-label">Active URLs</div>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="card">
+                    <h3>Top Countries</h3>
+                    <div id="countryStats"></div>
+                </div>
+                <div class="card">
+                    <h3>Browsers</h3>
+                    <div id="browserStats"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
